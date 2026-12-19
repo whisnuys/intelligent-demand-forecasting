@@ -1,0 +1,53 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python caches and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Data: raw data is immutable and never committed; processed data is reproducible
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/README.md
+*.parquet
+*.csv
+*.xlsx
+*.zip
+*.feather
+
+# Model and experiment artifacts
+artifacts/*
+!artifacts/README.md
+*.joblib
+*.pkl
+*.onnx
+
+# Experiment outputs that are large or temporary
+reports/tmp/
+experiments/tmp/
+mlruns/
+
+# Frontend (later phases)
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+
+# OS and editor
+.DS_Store
+Thumbs.db
+*.log
