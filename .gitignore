@@ -35,6 +35,8 @@ artifacts/*
 *.onnx
 
 # Experiment outputs that are large or temporary
+reports/figures/
+reports/metrics/
 reports/tmp/
 experiments/tmp/
 mlruns/

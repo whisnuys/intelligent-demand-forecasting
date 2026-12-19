@@ -1,6 +1,6 @@
 # Proposed Roadmap
 
-Status: Phase 0 approved by owner on 2026-12-19 and passed independent QA. See `docs/PROGRESS.md` for current status.
+Status: Phases 0–6 completed for the local MVP. See the [independent QA report](reviews/QA_LOCAL_MVP_REVIEW.md) and [project progress](PROGRESS.md).
 
 Every phase ends with a gate: deliverables recorded, QA review completed where applicable, owner approval requested before the next major milestone. Actual dates are intentionally absent; estimates are ranges for planning and will be replaced by measured durations in task reports.
 

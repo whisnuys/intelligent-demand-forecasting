@@ -2,7 +2,7 @@
 
 Status values: Pending, Ready, In Progress, Under Review, Changes Requested, Blocked, Completed.
 
-Current state: **Phase 1 in progress.** ENV-001 is complete. Independent technical QA passed on 2026-12-19. DATA-001 awaits the owner's Kaggle access and acceptance of the M5 competition rules.
+Current state: **Local MVP completed through Phase 6.** [Independent QA passed](reviews/QA_LOCAL_MVP_REVIEW.md). Deployment and hosted CI remain gated.
 
 ## Backlog Overview
 
@@ -11,18 +11,18 @@ Current state: **Phase 1 in progress.** ENV-001 is complete. Independent technic
 | PLAN-001 | Phase 0 discovery and planning package | Executioner (drafted), Tech Lead consolidation | 0 | none | Completed |
 | QA-001 | Independent review of Phase 0 proposal | QA / Reviewer Portfolio | 0 | PLAN-001 | Completed |
 | ENV-001 | Repository and Python environment foundation | Executioner | 1 | Phase 0 approval and QA-001 | Completed |
-| DATA-001 | Acquire M5 and record provenance | Executioner | 1 | ENV-001, owner Kaggle access | Pending |
-| DATA-002 | Validate and preprocess M5 to Parquet subset | Executioner | 1 | DATA-001 | Pending |
-| EDA-001 | Exploratory demand analysis and implications | Executioner | 2 | DATA-002 | Pending |
-| BASE-001 | Temporal backtest and baseline models | Executioner | 3 | EDA-001 | Pending |
-| EVAL-001 | Metric utilities and benchmark report | Executioner | 3 | BASE-001 | Pending |
-| ML-001 | Leakage-safe feature engineering | Executioner | 4 | EVAL-001 | Pending |
-| ML-002 | Gradient-boosted model experiments | Executioner | 4 | ML-001 | Pending |
-| ML-003 | Error analysis and model selection | Executioner | 4 | ML-002 | Pending |
-| EVAL-002 | Final holdout evaluation of selected model | Executioner | 4 | ML-003 | Pending |
-| API-001 | Reproducible pipeline and versioned artifacts | Executioner | 5 | EVAL-002 | Pending |
-| API-002 | FastAPI inference service and contract tests | Executioner | 5 | API-001 | Pending |
-| UI-001 | Minimal forecasting dashboard | Executioner | 6 | API-002 | Pending |
+| DATA-001 | Acquire M5 and record provenance | Executioner | 1 | ENV-001, owner authorization | Completed |
+| DATA-002 | Validate and preprocess M5 to Parquet subset | Executioner | 1 | DATA-001 | Completed |
+| EDA-001 | Exploratory demand analysis and implications | Executioner | 2 | DATA-002 | Completed |
+| BASE-001 | Temporal backtest and baseline models | Executioner | 3 | EDA-001 | Completed |
+| EVAL-001 | Metric utilities and benchmark report | Executioner | 3 | BASE-001 | Completed |
+| ML-001 | Leakage-safe feature engineering | Executioner | 4 | EVAL-001 | Completed |
+| ML-002 | Gradient-boosted model experiments | Executioner | 4 | ML-001 | Completed |
+| ML-003 | Error analysis and model selection | Executioner | 4 | ML-002 | Completed |
+| EVAL-002 | Final holdout evaluation of selected model | Executioner | 4 | ML-003 | Completed |
+| API-001 | Reproducible pipeline and versioned artifacts | Executioner | 5 | EVAL-002 | Completed |
+| API-002 | FastAPI forecast service and contract tests | Tech Lead | 5 | API-001 | Completed |
+| UI-001 | Minimal forecasting dashboard | Tech Lead | 6 | API-002 | Completed |
 | OPS-001 | Experiment tracking and monitoring design | Executioner | 7 | UI-001 | Pending (gated) |
 | OPS-002 | Deployment comparison and approved deployment | Executioner | 7 | OPS-001, owner approval | Pending (gated) |
 | OPS-003 | CI and automated checks | Executioner | 7 | ENV-001, owner GitHub authorization | Pending (gated) |
@@ -96,19 +96,19 @@ A task specification must not be changed mid-flight without Tech Lead and owner 
 - **Title:** Acquire M5 and record provenance
 - **Assigned agent:** Executioner Portfolio
 - **Objective:** Obtain the approved M5 files through the owner's Kaggle access and record verifiable provenance without committing data.
-- **Background and prerequisites:** ENV-001; owner accepts M5 competition rules through their own account; no stored Kaggle credential in repository. Owner may need to complete sign-in or accept rules in the browser.
+- **Background and prerequisites:** ENV-001; no Kaggle credential stored in repository. Original prerequisite was owner acceptance of M5 competition rules through their own account. On 2026-12-19 the owner instructed to download without joining the competition ("tidak perlu ikut kompetisi"); DATA-001 acquired the public Zenodo mirror instead, with no Kaggle login or rule acceptance.
 - **Relevant learning concepts:** Dataset provenance, checksums, immutable raw data, licensing, Kaggle competition rules, reproducibility.
 - **Scope:** Confirm access and rules acceptance; download official M5 accuracy files into `data/raw/m5/`; compute SHA-256 and sizes; inspect headers, row counts, dtypes, date ranges, zero and missing patterns; record actual facts; create `data/README.md` and `docs/data/M5_PROVENANCE.md`.
 - **Out of scope:** Preprocessing beyond inspection; redistribution; committing raw data; switching dataset without owner approval.
-- **Implementation approach:** Kaggle CLI or browser download under owner authorization; never print or save secrets; record access date.
-- **Dependencies:** ENV-001, owner action for Kaggle sign-in and rule acceptance.
+- **Implementation approach:** Public Zenodo archive download under owner authorization (Kaggle CLI/browser route not used after owner declined competition participation); never print or save secrets; record access date.
+- **Dependencies:** ENV-001 and owner download authorization.
 - **Expected deliverables:** Raw files local (ignored), provenance document with checksums and verified counts, data README.
 - **Acceptance criteria:** Verify and summarize the applicable M5 competition rules before acquisition; after acquisition, record the actual archive size, extracted file inventory and sizes, checksums, counts, and schema; reconcile the original M5 planning figures with measured results; confirm raw files are ignored and untracked.
 - **Required tests and validation:** Checksum recomputation; count and schema inspection; independent QA spot-check.
 - **Documentation requirements:** `data/README.md`, `docs/data/M5_PROVENANCE.md`, `docs/tasks/DATA-001.md`.
 - **Risks:** Kaggle sign-in or rule acceptance blocked; download interruption; unexpected file layout or size vs official page.
 - **Estimated complexity:** Low to medium.
-- **Current status:** Pending.
+- **Current status:** Completed on 2026-12-19. [Independent QA](reviews/QA_DATA_001_REVIEW.md) passed for local non-commercial work. See [the task report](tasks/DATA-001.md).
 
 ## DATA-002 - Validate and Preprocess M5 to Parquet Subset
 
@@ -128,7 +128,7 @@ A task specification must not be changed mid-flight without Tech Lead and owner 
 - **Documentation requirements:** Data dictionary, validation report, task report.
 - **Risks:** Wide CSV memory pressure; ambiguous zeros; product selection bias; underestimating price leakage.
 - **Estimated complexity:** Medium to high.
-- **Current status:** Pending.
+- **Current status:** Completed. [Implementation evidence](tasks/DATA-002.md).
 
 ## EDA-001 - Exploratory Demand Analysis
 
@@ -148,7 +148,7 @@ A task specification must not be changed mid-flight without Tech Lead and owner 
 - **Documentation requirements:** `docs/experiments/EDA-001.md`, learning report, task report.
 - **Risks:** Misinterpreting aggregate trends; clutter; overgeneralizing subset.
 - **Estimated complexity:** Medium.
-- **Current status:** Pending.
+- **Current status:** Completed. [Implementation evidence](tasks/EDA-001.md).
 
 ## BASE-001 - Temporal Backtest and Baseline Models
 
@@ -168,7 +168,7 @@ A task specification must not be changed mid-flight without Tech Lead and owner 
 - **Documentation requirements:** `docs/experiments/EXP-001-baselines.md`, task report.
 - **Risks:** Off-by-one horizon or date errors; filter mismatch across models; zero denominators.
 - **Estimated complexity:** Medium.
-- **Current status:** Pending.
+- **Current status:** Completed. [Implementation evidence](tasks/BASE-001.md).
 
 ## EVAL-001 - Metric Utilities and Benchmark Report
 
@@ -188,7 +188,7 @@ A task specification must not be changed mid-flight without Tech Lead and owner 
 - **Documentation requirements:** Metric definitions in report, task report.
 - **Risks:** Wrong RMSSE scaling; silently dropping zeros; inconsistent aggregation.
 - **Estimated complexity:** Low to medium.
-- **Current status:** Pending.
+- **Current status:** Completed. [Implementation evidence](tasks/EVAL-001.md).
 
 ## ML-001 - Leakage-Safe Feature Engineering
 
@@ -208,7 +208,7 @@ A task specification must not be changed mid-flight without Tech Lead and owner 
 - **Documentation requirements:** `docs/data/FEATURE_AVAILABILITY.md`, task report.
 - **Risks:** Subtle leakage in rolling windows or price tables; mismatched training and serving definitions; feature explosion.
 - **Estimated complexity:** High.
-- **Current status:** Pending.
+- **Current status:** Completed. [Implementation evidence](tasks/ML-001.md).
 
 ## ML-002 - Gradient-Boosted Model Experiments
 
@@ -228,7 +228,7 @@ A task specification must not be changed mid-flight without Tech Lead and owner 
 - **Documentation requirements:** One report per substantive experiment, task report.
 - **Risks:** Memory or time overruns; target leakage; misleading gains from metric choice; overfitting validation windows.
 - **Estimated complexity:** High.
-- **Current status:** Pending.
+- **Current status:** Completed. [Implementation evidence](tasks/ML-002.md).
 
 ## ML-003 - Error Analysis and Model Selection
 
@@ -248,7 +248,7 @@ A task specification must not be changed mid-flight without Tech Lead and owner 
 - **Documentation requirements:** Error analysis experiment report, task report.
 - **Risks:** Cherry-picking a favorable segment or window; overclaiming feature causality.
 - **Estimated complexity:** Medium.
-- **Current status:** Pending.
+- **Current status:** Completed. [Implementation evidence](tasks/ML-003.md).
 
 ## EVAL-002 - Final Holdout Evaluation
 
@@ -268,7 +268,7 @@ A task specification must not be changed mid-flight without Tech Lead and owner 
 - **Documentation requirements:** `docs/experiments/EXP-FINAL-holdout.md`, task report.
 - **Risks:** Temptation to retune after holdout; accidental leakage from features fitted on full history.
 - **Estimated complexity:** Medium.
-- **Current status:** Pending.
+- **Current status:** Completed. [Implementation evidence](tasks/EVAL-002.md).
 
 ## API-001 - Reproducible Pipeline and Versioned Artifacts
 
@@ -288,7 +288,7 @@ A task specification must not be changed mid-flight without Tech Lead and owner 
 - **Documentation requirements:** `docs/deployment/ARTIFACT_FORMAT.md`, task report.
 - **Risks:** Version drift; silent feature ordering mismatch; large artifact in Git (must be ignored).
 - **Estimated complexity:** Medium.
-- **Current status:** Pending.
+- **Current status:** Completed. [Implementation evidence](tasks/API-001.md).
 
 ## API-002 - FastAPI Inference Service
 
@@ -309,7 +309,7 @@ A task specification must not be changed mid-flight without Tech Lead and owner 
 - **Documentation requirements:** `docs/deployment/API_CONTRACT.md`, task report.
 - **Risks:** API/offline skew; unhandled missing keys; exposing file paths or stack traces.
 - **Estimated complexity:** Medium.
-- **Current status:** Pending.
+- **Current status:** Completed. [Implementation evidence](tasks/API-002.md).
 
 ## UI-001 - Minimal Forecasting Dashboard
 
@@ -329,7 +329,7 @@ A task specification must not be changed mid-flight without Tech Lead and owner 
 - **Documentation requirements:** Frontend README section, task report.
 - **Risks:** Overdesign; accidental display of fabricated or stale values; CORS issues.
 - **Estimated complexity:** Medium.
-- **Current status:** Pending.
+- **Current status:** Completed. [Implementation evidence](tasks/UI-001.md).
 
 ## OPS-001 - Experiment Tracking and Monitoring Design (Phase 7, gated)
 

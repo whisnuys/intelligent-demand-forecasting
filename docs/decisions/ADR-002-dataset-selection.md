@@ -15,7 +15,7 @@ Which dataset should power the MVP while giving technically credible product-lev
 
 ## Considered Alternatives
 
-1. **M5 Forecasting, Kaggle, University of Nicosia and Walmart.** Daily unit sales, 3,049 products, 10 stores, three US states, 2011-01-29 to 2016-06-19, calendar events, prices, SNAP days. Kaggle displayed 450.47 MB during initial research; DATA-001 will verify the archive and extracted file sizes. Kaggle data tab marks it "Subject to Competition Rules"; exact terms to confirm after login, with non-commercial research use expected and no redistribution.
+1. **M5 Forecasting, Kaggle, University of Nicosia and Walmart.** Daily unit sales, 3,049 products, 10 stores, three US states, 2011-01-29 to 2016-06-19, calendar events, prices, SNAP days. Kaggle displayed 450.47 MB during initial research; DATA-001 will verify the archive and extracted file sizes. The [Kaggle rules](https://www.kaggle.com/competitions/m5-forecasting-accuracy/rules) limit dataset use to non-commercial purposes and restrict redistribution under section B.7.
 2. **Corporación Favorita Grocery Sales Forecasting, Kaggle.** Daily store-item `unit_sales` and `onpromotion` in an Ecuadorian grocery chain. Secondary sources describe about 125 million training rows and a roughly 4 GB full training object in memory. Strong fit but heavy for the MVP and target machine.
 3. **Rossmann Store Sales, Kaggle.** Daily store turnover for 1,115 German drugstores over 2013-2015 with promos, holidays, and store metadata. Around one million rows, manageable, but no product dimension and target is revenue, not unit demand.
 4. **UCI Online Retail II.** About 1.07 million transaction lines for one UK online giftware retailer, CC BY 4.0. Not a store-level demand panel and lacks promotion, holiday, and stock data.
@@ -24,9 +24,13 @@ Which dataset should power the MVP while giving technically credible product-lev
 
 Adopt **M5 Forecasting** through a fixed local subset. Keep raw files immutable and local, not committed and not redistributed. Define subset in Phase 1 by store metadata and pre-holdout volume rules; document selection and generalizability limits. Use Rossmann only as a fallback with owner approval.
 
+On 2026-12-19, the owner reaffirmed M5 after reviewing newer alternatives. [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K) is a candidate for a follow-up seven-day evaluation with stockout annotations. Its 90 training days and seven evaluation days suit that use case. M5 provides 5.4 years of daily sales for repeated backtests at the MVP horizons of 7, 14, and 28 days.
+
+On the same day, the owner instructed to download M5 without joining the Kaggle competition. DATA-001 acquired the five M5 accuracy files from public Zenodo record 12636070 (metadata license CC BY 4.0, creator listed as Kaggle) without a Kaggle login and verified their MD5s against the University of Nicosia Zenodo record 10203108. Provenance and the caveat that original Kaggle competition rules remain separately recorded are in [M5_PROVENANCE.md](../data/M5_PROVENANCE.md). Raw files stay local and uncommitted.
+
 ## Justification
 
-- Only candidate with product x store x day unit sales plus forecast-time covariates and long daily history.
+- Combines product x store x day unit sales, calendar data, and a multi-year daily history.
 - Peer-reviewed data description and official competitors' guide provide unusually strong documentation for learning and defense.
 - Official forecast horizon of 28 days maps naturally to 7, 14, and 28 day horizons.
 - Feasible with typed Parquet, single-store starting subset, and column pruning.

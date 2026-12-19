@@ -1,0 +1,53 @@
+{
+  "raw_dir": "data/raw/m5",
+  "processed_dir": "data/processed/m5",
+  "metrics_dir": "reports/metrics",
+  "expected_raw_files": {
+    "calendar.csv": {
+      "bytes": 103469,
+      "sha256": "d12b5914ef03e66649adf5dd9e996e6602251c22b7a6af8f1f7e3aa12f8860f5"
+    },
+    "sales_train_evaluation.csv": {
+      "bytes": 121736518,
+      "sha256": "4b4a47c44c38380d2a9168216fea8c9ff2f31b1ddb772f8a0995952a038b8aa0"
+    },
+    "sales_train_validation.csv": {
+      "bytes": 120007726,
+      "sha256": "f368e66ed1dbecb48b2cc8fc589bf68b3deddbbb36bf5c88b4d6d0a09b9b6724"
+    },
+    "sample_submission.csv": {
+      "bytes": 5228786,
+      "sha256": "eb7597afbec367475ef25dc6dbbc009b8faa47fa2107252c72a029e3cdf72343"
+    },
+    "sell_prices.csv": {
+      "bytes": 203395785,
+      "sha256": "9da3ad1f8b8ccacdbdc70612191dd375ec24a4ac6625c24b75b3bc60b0bed2ef"
+    }
+  },
+  "store_selection": {
+    "rule": "Among stores with the full 3,049-item catalog, all 3 categories and 7 departments, and price-table coverage for every item, choose the lexicographically first store_id.",
+    "require_full_item_catalog": true,
+    "require_all_categories_and_departments": true,
+    "require_price_coverage_for_all_items": true,
+    "tie_break": "store_id_ascending"
+  },
+  "store_id": "CA_1",
+  "state_id": "CA",
+  "max_day": 1941,
+  "holdout": {
+    "start_day": 1914,
+    "end_day": 1941,
+    "origin_day": 1913
+  },
+  "first_validation_origin_day": 1801,
+  "ml_subset": {
+    "method": "top_n_per_department_by_units_before_first_validation_origin",
+    "top_n_per_department": 20,
+    "volume_cutoff_day": 1801,
+    "tie_break": "item_id_ascending"
+  },
+  "parquet": {
+    "compression": "snappy",
+    "row_group_size": 1000000
+  }
+}

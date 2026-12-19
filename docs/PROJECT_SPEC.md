@@ -78,7 +78,7 @@ A more complex model is selected only if it beats these baselines on pre-declare
 The MVP is deliberately narrow so every capability is implemented with understanding and verified. It delivers one end-to-end path:
 
 1. Reproducible environment and repository foundation.
-2. One approved dataset (recommended: M5), acquired through the owner's Kaggle account after rule acceptance, kept out of Git, with provenance, checksums, and schema recorded.
+2. One approved dataset, M5, obtained locally from a public mirror following the owner's decision to skip competition participation. Keep it out of Git with [provenance, checksums, schema, and licensing caveats](data/M5_PROVENANCE.md) recorded.
 3. Reproducible ingestion and preprocessing to Parquet, with data quality checks.
 4. Exploratory analysis of demand patterns, weekday and seasonal behavior, intermittency, and zero sales, with charts and documented implications.
 5. Temporal validation utilities and three baselines with backtest results.

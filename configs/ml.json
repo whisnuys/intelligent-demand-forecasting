@@ -1,0 +1,46 @@
+{
+  "seed": 42,
+  "train_origin_start_day": 91,
+  "train_origin_step_days": 14,
+  "candidates": {
+    "lgbm_lags": {
+      "features": ["history", "identifiers", "horizon"],
+      "param_overrides": {}
+    },
+    "lgbm_lags_calendar": {
+      "features": ["history", "identifiers", "horizon", "calendar"],
+      "param_overrides": {}
+    },
+    "lgbm_lags_calendar_price": {
+      "features": ["history", "identifiers", "horizon", "calendar", "price"],
+      "param_overrides": {}
+    },
+    "lgbm_tweedie_calendar_price": {
+      "features": ["history", "identifiers", "horizon", "calendar", "price"],
+      "param_overrides": {
+        "objective": "tweedie",
+        "tweedie_variance_power": 1.5
+      }
+    }
+  },
+  "params": {
+    "objective": "regression",
+    "metric": "rmse",
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "min_data_in_leaf": 50,
+    "feature_fraction": 0.9,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 1.0,
+    "num_iterations": 300,
+    "num_threads": 8,
+    "deterministic": true,
+    "force_row_wise": true,
+    "seed": 42,
+    "bagging_seed": 42,
+    "feature_fraction_seed": 42,
+    "verbosity": -1
+  },
+  "clip_predictions_at_zero": true
+}

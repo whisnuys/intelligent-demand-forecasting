@@ -1,0 +1,16 @@
+{
+  "primary_metric": "wape_horizon_28",
+  "primary_horizon": 28,
+  "evaluation_scope": "validation origins only; identical series, origins, horizons, and metric code for every candidate",
+  "stability": {
+    "metric": "wape_horizon_28_per_origin",
+    "minimum_origins_better_than_best_baseline": 2
+  },
+  "bias_guard": {
+    "metric": "relative_bias_horizon_28",
+    "maximum_absolute_value": 0.05
+  },
+  "candidate_rule": "A candidate qualifies only if its aggregate validation WAPE is lower than the best baseline, it beats the best baseline WAPE at at least two of four validation origins, and the absolute relative bias at horizon 28 is at most 0.05. Among qualifying candidates choose the lowest aggregate validation WAPE at horizon 28; ties break by lower RMSE, lower measured inference duration, then lexicographic candidate name.",
+  "fallback_rule": "If no ML candidate qualifies, select the baseline with the lowest aggregate validation WAPE at horizon 28.",
+  "holdout_rule": "The selected candidate and configuration are frozen before scoring d_1914-d_1941 once. No post-holdout model or feature changes."
+}

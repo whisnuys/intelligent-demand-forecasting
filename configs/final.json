@@ -1,0 +1,102 @@
+{
+  "config_sha256": {
+    "backtest.json": "de4db1b4faec83eeec44259678c9fe404eecef247de5bd7b86dcc9766611bad6",
+    "data.json": "4934587e2a84bd0bd0d65cd7e68f97a5e595f85f3f186f031e7f814d6b09ef05",
+    "ml.json": "bd8eb2b5ac337a30fec5d59a125f19aba192c44710eddd23792db661d210e279",
+    "model_selection.json": "bc279108ed4053ec68d75e6b28db4f1dd97232e611450f5e4e1fb0ac417237b1"
+  },
+  "feature_tokens": [
+    "history",
+    "identifiers",
+    "horizon",
+    "calendar",
+    "price"
+  ],
+  "fit": {
+    "horizon": 28,
+    "minimum_history_days": 57,
+    "train_origin_start_day": 91,
+    "train_origin_step_days": 14
+  },
+  "freeze_fingerprint": "ef95a0f5eed20922c5c7dbf0248f54d96d375366bba048aca25e8f4171b00d44",
+  "frozen_at": "2026-12-19T16:03:47Z",
+  "holdout": {
+    "end_day": 1941,
+    "origin_day": 1913,
+    "start_day": 1914
+  },
+  "merged_params": {
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "bagging_seed": 42,
+    "deterministic": true,
+    "feature_fraction": 0.9,
+    "feature_fraction_seed": 42,
+    "force_row_wise": true,
+    "lambda_l2": 1.0,
+    "learning_rate": 0.05,
+    "metric": "rmse",
+    "min_data_in_leaf": 50,
+    "num_iterations": 300,
+    "num_leaves": 31,
+    "num_threads": 8,
+    "objective": "tweedie",
+    "seed": 42,
+    "tweedie_variance_power": 1.5,
+    "verbosity": -1
+  },
+  "metric_definitions": {
+    "primary": "wape_horizon_28",
+    "primary_horizon": 28,
+    "rmsse_scale": "per-series mean squared in-sample naive one-step error up to origin; zero scales excluded and counted",
+    "secondary": [
+      "mae",
+      "rmse",
+      "wape",
+      "bias",
+      "relative_bias",
+      "rmsse"
+    ]
+  },
+  "ml_subset_cutoff_day": 1801,
+  "model_kind": "lightgbm_candidate",
+  "model_name": "lgbm_tweedie_calendar_price",
+  "model_version": "gbt-20261219-01",
+  "param_overrides": {
+    "objective": "tweedie",
+    "tweedie_variance_power": 1.5
+  },
+  "selection_report_sha256": "2434cf1ca2f570af0cbc7274738c921317dc1355a5bd55abd139288b8d2c79de",
+  "source_sha256": {
+    "src/demand_forecasting/config.py": "844d39c28b90b4aae45ef24973094649975dabf9823677e1c18e55a27f17056e",
+    "src/demand_forecasting/data/__init__.py": "e139df8f7624f752259fb5ff13a4541f702aa08003e2410dc8ebbd4e21139ffe",
+    "src/demand_forecasting/data/access.py": "3f71a6be8c2ac554831e1d9f1d6ae32db4d11e1a4d216409961f870ad4195720",
+    "src/demand_forecasting/data/preprocess.py": "ae810a5d5914cdc6566f96615a57b064b6700862d33a0ed676f258731f550788",
+    "src/demand_forecasting/data/validate.py": "d2c78b7083b5238c7f542e0ab0ef37fad18d2c51c71873ab14a88069677ac22b",
+    "src/demand_forecasting/evaluation/__init__.py": "a7d75a3590845a07595544ce2eac6284a7e9a04af7ef037ac9b649ff6639ffb9",
+    "src/demand_forecasting/evaluation/backtest.py": "b4eb2ab11c64fc5d9120380ecd61b8ac2ae86a6c944170afd5dbaaf21e5afbb1",
+    "src/demand_forecasting/evaluation/metrics.py": "c9924cd0d8a17daeaff00c48789158b535070052ec8843a098c4d79c895937d8",
+    "src/demand_forecasting/evaluation/reporting.py": "411f588bc847d614a3c6dbb53daaa4ec6ee1333829e7751bc358f32d83c811f7",
+    "src/demand_forecasting/evaluation/splits.py": "6bc049b5d0f53a3e6b4444d0c467425295305297d66719cb1a9047af2797a56d",
+    "src/demand_forecasting/features/__init__.py": "0591aa4b03b92633a0c9e01bf492982935e694dd4acd33150c61aef57193f6f5",
+    "src/demand_forecasting/features/build.py": "1453f363b8c19fb96088ecf7d9c6b2b7cffc5fedc945c5f4d672ef6ea6303f85",
+    "src/demand_forecasting/io.py": "eee23b6d7e116ec2cf075ae2f8a131f0e2c6dc13565124f70dce5ee6524fe651",
+    "src/demand_forecasting/models/__init__.py": "66a3a32ab016f52e0ed4b1a75b524c310b42c0887cb3cf84cd4fd6b1dc302bae",
+    "src/demand_forecasting/models/baselines.py": "c1d8c17d0209d18bb297f72cdcbf986b09c215e61c672951fca5dda8031e1b92",
+    "src/demand_forecasting/models/gbdt.py": "a1b58385e20f91823f22bd112d3d7e244ee606e458d575e65b071f8ca3eaff80",
+    "src/demand_forecasting/training/__init__.py": "18601ae67a762c9c157b4dc2580dee1c2348311bdbd0fa2585b1f999824630a7",
+    "src/demand_forecasting/training/artifacts.py": "fe37a89554ee1fa7bcd081dd414d1475071aa270afafda4673f3fc69776ad59b",
+    "src/demand_forecasting/training/baseline_experiment.py": "068ebf20981037a9fa95e1adcacd8c4c5b6d1f8718b4f9f0250f6df24257da90",
+    "src/demand_forecasting/training/final_evaluation.py": "4bfab0feb4eeb834aa72c65f0b49cc27ad1ec2c55abd72a8d82ba8b2ee05023b",
+    "src/demand_forecasting/training/freeze.py": "94f77fc7d8f16073701475f1a3bed67f5f55fbe419e5a5f80a70fb113e2c3787",
+    "src/demand_forecasting/training/ml_experiment.py": "602b2c43be75e2eff21a5e0c1af406b3e909fefc8bd28c5181445c81c9aa5e27",
+    "src/demand_forecasting/training/model_selection.py": "ec0c15143cb10da95a4217b81309c96534739facc8e2d4078bcb42e4b91ac855"
+  },
+  "store_id": "CA_1",
+  "validation_origins": [
+    1801,
+    1829,
+    1857,
+    1885
+  ]
+}

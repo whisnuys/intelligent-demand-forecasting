@@ -1,0 +1,24 @@
+{
+  "horizon": 28,
+  "validation_origins": [1801, 1829, 1857, 1885],
+  "first_validation_origin_day": 1801,
+  "holdout": {
+    "origin_day": 1913,
+    "start_day": 1914,
+    "end_day": 1941
+  },
+  "baselines": {
+    "naive": {},
+    "seasonal_naive": {
+      "season_length": 7
+    },
+    "moving_average": {
+      "window": 28
+    }
+  },
+  "segments": {
+    "volume_segment_source": "units in d_1..d_1801 before the first validation origin",
+    "volume_tiers": "tertiles over the evaluated series",
+    "other": ["dept_id", "cat_id", "horizon", "target_weekday"]
+  }
+}

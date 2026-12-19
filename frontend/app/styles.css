@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f8f7f2;
+  --ink: #172e28;
+  --subtle: #475e55;
+  --forecast: #006e5d;
+  --wash: #e8f4ed;
+  --line: #cfdad2;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+main { max-width: 85rem; margin: 0 auto; padding: 3.5rem clamp(1.15rem, 4vw, 4rem); }
+h1 { font-size: clamp(2.5rem, 7vw, 5.25rem); font-weight: 680; letter-spacing: -.075em; line-height: .98; }
+h2 { font-size: 1.25rem; font-weight: 685; letter-spacing: -.03em; }
+p { margin: 0; }
+button, select, summary { cursor: pointer; }
+button:disabled, select:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 3px solid var(--forecast); outline-offset: 3px; }
+.source { display: block; margin-bottom: .65rem; color: var(--subtle); font-size: .84rem; font-weight: 650; }
+.snapshot, .forecast-total { display: grid; gap: .18rem; justify-items: end; }
+.snapshot span, .forecast-total span, .note, .benchmark p, .active-model span { font-size: .81rem; color: var(--subtle); }
+.snapshot strong { font-size: 1.1rem; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 2.1rem 0 1.25rem; padding: 1rem 0; border-block: 1px solid var(--line); }
+.controls label { display: grid; gap: .35rem; flex: 1 0 9rem; max-width: 16rem; color: var(--subtle); font-weight: 620; font-size: .84rem; }
+.controls legend { margin-bottom: .35rem; color: var(--subtle); font-weight: 620; font-size: .84rem; }
+select { width: 100%; border: 1px solid var(--line); border-radius: 5px; min-height: 2.55rem; padding: .35rem .65rem; color: var(--ink); background: white; }
+.horizons { display: flex; gap: .3rem; flex-wrap: wrap; }
+.horizons button, .message button { border: 1px solid var(--line); border-radius: 5px; padding: .45rem .85rem; min-height: 2.55rem; font-size: .85rem; font-weight: 650; }
+.horizons button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: white; }
+.dashboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, .36fr); gap: 1.2rem; align-items: start; }
+.chart-panel { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 10px; padding: clamp(1rem, 2.6vw, 1.65rem); }
+.chart-title { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.mono { font-family: ui-monospace, monospace; font-size: .76rem; color: var(--subtle); overflow-wrap: anywhere; }
+.forecast-total strong { font-size: clamp(1.45rem, 4vw, 2.25rem); letter-spacing: -.05em; line-height: 1; color: var(--forecast); }
+.forecast-total span { text-align: right; }
+.legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.2rem; color: var(--subtle); font-size: .8rem; }
+.legend span::before { display: inline-block; vertical-align: middle; width: 1.15rem; margin-right: .4rem; border-top: 2px solid var(--ink); content: ""; }
+.legend span + span::before { border-top: 2px dashed var(--forecast); }
+canvas { width: 100%; height: 18rem; display: block; }
+.note { border-top: 1px solid var(--line); padding-top: .8rem; }
+.benchmark { border-top: 3px solid var(--ink); padding: .95rem .15rem 0; }
+.benchmark p { margin: .28rem 0 .8rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .86rem; }
+th, td { padding: .62rem 0; border-bottom: 1px solid var(--line); }
+th[scope="col"] { color: var(--subtle); font-size: .76rem; font-weight: 650; }
+th[scope="row"] { font-weight: 540; }
+th:last-child, td:last-child { text-align: right; }
+.active-model { display: grid; margin-top: 1.35rem; gap: .17rem; }
+.daily-values { padding: .8rem 0; }
+.daily-values summary { font-size: .87rem; font-weight: 640; }
+.daily-values table { margin-top: .4rem; max-width: 26rem; }
+.message { padding: .85rem 0; color: var(--subtle); }
+.message button { margin-top: .7rem; }
+@media (max-width: 52rem) {
+  main { padding-top: 2rem; }
+  .dashboard { grid-template-columns: minmax(0, 1fr); }
+  .snapshot { justify-items: start; }
+}
+@media (max-width: 33rem) {
+  canvas { height: 14rem; }
+  .controls label { max-width: none; flex-basis: 7rem; }
+}
